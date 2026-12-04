@@ -1,18 +1,15 @@
 # cisco-pt-rouge-DHCP
+
 Cisco Packet Tracer lab: simulating a rogue DHCP attack and mitigating it with DHCP snooping, trusted ports, and port security.
 
-ROUTER CONFIG
+## Router Config (`R1`)
+
+```text
 R1>en
-R1#copy r
-R1#copy running-config st
-R1#copy running-config startup-config 
-Destination filename [startup-config]? 
+R1#copy running-config startup-config
+Destination filename [startup-config]?
 Building configuration...
 [OK]
-R1#show running config
-                ^
-% Invalid input detected at '^' marker.
-	
 R1#show running-config
 Building configuration...
 
@@ -25,9 +22,6 @@ no service password-encryption
 !
 hostname R1
 !
-!
-!
-!
 ip dhcp excluded-address 192.168.10.0 192.168.10.10
 !
 ip dhcp pool LAN10
@@ -35,34 +29,12 @@ ip dhcp pool LAN10
  default-router 192.168.10.1
  dns-server 8.8.8.8
 !
-!
-!
 ip cef
 no ipv6 cef
 !
-!
-!
-!
 license udi pid CISCO2911/K9 sn FTX1524503J-
 !
-!
-!
-!
-!
-!
-!
-!
-!
-!
-!
-!
-!
 spanning-tree mode pvst
-!
-!
-!
-!
-!
 !
 interface GigabitEthernet0/0
  ip address 192.168.10.1 255.255.255.0
@@ -87,12 +59,6 @@ ip classless
 !
 ip flow-export version 9
 !
-!
-!
-!
-!
-!
-!
 line con 0
 !
 line aux 0
@@ -100,11 +66,12 @@ line aux 0
 line vty 0 4
  login
 !
-!
-!
 end
+```
 
-SWITCH CONFIG
+## Switch Config (`Switch`)
+
+```text
 Current configuration : 1568 bytes
 !
 version 15.0
@@ -113,10 +80,6 @@ no service timestamps debug datetime msec
 no service password-encryption
 !
 hostname Switch
-!
-!
-!
-!
 !
 ip dhcp snooping vlan 1
 no ip dhcp snooping information option
@@ -132,19 +95,19 @@ interface FastEthernet0/2
  ip dhcp snooping limit rate 10
  switchport mode access
  switchport port-security
- switchport port-security violation restrict 
+ switchport port-security violation restrict
 !
 interface FastEthernet0/3
  ip dhcp snooping limit rate 10
  switchport mode access
  switchport port-security
- switchport port-security violation restrict 
+ switchport port-security violation restrict
 !
 interface FastEthernet0/4
  ip dhcp snooping limit rate 10
  switchport mode access
  switchport port-security
- switchport port-security violation restrict 
+ switchport port-security violation restrict
 !
 interface FastEthernet0/5
 !
@@ -194,9 +157,6 @@ interface Vlan1
  no ip address
  shutdown
 !
-!
-!
-!
 line con 0
 !
 line vty 0 4
@@ -204,7 +164,5 @@ line vty 0 4
 line vty 5 15
  login
 !
-!
-!
-!
 end
+```
